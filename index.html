@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Кошонаи Бахт — Барнома барои оиладоршавӣ</title>
+  <style>
+    :root { --primary: #7c1d3e; --primary-light: #a12953; --bg: #f8f4f5; --card: #ffffff; --text: #222222; --muted: #6b6b6b; --border: #e0d6d9; --accent-bg: #fdf2f5; }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 40px; }
+    .header { background: linear-gradient(135deg, var(--primary), var(--primary-light)); color: #fff; padding: 16px; display: flex; align-items: center; justify-content: space-between; border-bottom-left-radius: 16px; border-bottom-right-radius: 16px; box-shadow: 0 4px 12px rgba(124, 29, 62, 0.2); }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo-box { width: 44px; height: 44px; background: #fff; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 22px; color: var(--primary); font-weight: bold; }
+    .brand-title h1 { margin: 0; font-size: 18px; }
+    .brand-title p { margin: 2px 0 0; font-size: 12px; opacity: 0.9; }
+    .counter-badge { background: rgba(255, 255, 255, 0.2); padding: 6px 12px; border-radius: 20px; font-size: 13px; font-weight: 600; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 4px; background: #fff; margin: 12px 16px; border-radius: 12px; padding: 4px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
+    .tab-btn { flex: 1 1 auto; padding: 10px 8px; border: none; background: transparent; font-size: 13px; font-weight: 600; color: var(--muted); border-radius: 8px; cursor: pointer; text-align: center; }
+    .tab-btn.active { background: var(--accent-bg); color: var(--primary); border-bottom: 2px solid var(--primary); }
+    .container { max-width: 600px; margin: 0 auto; padding: 0 16px; }
+    .card { background: var(--card); border-radius: 16px; padding: 16px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); border: 1px solid var(--border); }
+    .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+    .card-header h2 { margin: 0; font-size: 16px; color: var(--primary); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 400px) { .grid-2 { grid-template-columns: 1fr; } }
+    .form-group { margin-bottom: 12px; }
+    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; color: #333; }
+    input[type="text"], input[type="number"], input[type="tel"], input[type="email"], input[type="password"], select, textarea, input[type="search"] { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 14px; background: #fff; outline: none; }
+    input:focus, select:focus, textarea:focus, input[type="search"]:focus { border-color: var(--primary); }
+    textarea { resize: vertical; min-height: 70px; }
+    .phone-row { display: flex; gap: 8px; }
+    .phone-code { width: 105px !important; flex-shrink: 0; }
+    .btn { padding: 10px 16px; border: none; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+    .btn-primary { background: var(--primary); color: #fff; width: 100%; padding: 14px; font-size: 15px; }
+    .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); padding: 6px 12px; font-size: 12px; }
+    .btn-danger { background: #dc2626; color: #fff; }
+    .btn-sm { padding: 6px 10px; font-size: 12px; }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .filter-pill { padding: 6px 12px; border-radius: 20px; border: 1px solid var(--border); background: #fff; font-size: 12px; cursor: pointer; font-weight: 600; }
+    .filter-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .anketa-item { background: #fff; border-radius: 14px; padding: 14px; margin-bottom: 12px; border: 1px solid var(--border); box-shadow: 0 2px 5px rgba(0,0,0,0.03); cursor: pointer; }
+    .anketa-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .badge { background: var(--accent-bg); color: var(--primary); padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 700; }
+    .anketa-details { display: none; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border); }
+    .anketa-item.expanded .anketa-details { display: block; }
+    .anketa-body { font-size: 14px; line-height: 1.55; color: #222; white-space: pre-wrap; word-break: break-word; margin-bottom: 10px; }
+    .anketa-actions { display: flex; gap: 8px; margin-top: 12px; padding-top: 10px; border-top: 1px solid #eee; flex-wrap: wrap; }
+    .private-info { background: #fff8e7; border: 1px solid #ffe0a3; border-radius: 8px; padding: 10px 12px; font-size: 13px; color: #444; margin-top: 8px; font-weight: 600; line-height: 1.5; }
+    .hidden { display: none !important; }
+    .search-box { margin-bottom: 12px; position: relative; }
+    .search-box input { padding-left: 36px; }
+    .search-box::before { content: '🔍'; position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 16px; opacity: 0.6; }
+    #authScreen { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--bg); z-index: 10000; display: flex; align-items: center; justify-content: center; padding: 16px; overflow-y: auto; }
+    .auth-card { background: #fff; width: 100%; max-width: 460px; max-height: 92vh; overflow-y: auto; padding: 24px; border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.08); border: 1px solid var(--border); }
+    .auth-card h2 { margin: 0 0 16px; color: var(--primary); text-align: center; }
+    .auth-switch { text-align: center; margin-top: 14px; font-size: 13px; color: var(--muted); }
+    .auth-switch a { color: var(--primary); font-weight: bold; cursor: pointer; text-decoration: underline; }
+    .status-msg { font-size: 12px; color: #b91c1c; margin-top: 8px; min-height: 16px; }
+  </style>
+</head>
+<body>
+
+  <div id="authScreen">
+    <div class="auth-card">
+      <h2>🏠 Кошонаи Бахт</h2>
+
+      <div id="loginFormBox">
+        <div class="form-group">
+          <label>Email *</label>
+          <input type="email" id="loginEmail" placeholder="example@gmail.com" />
+        </div>
+        <div class="form-group">
+          <label>Парол *</label>
+          <input type="password" id="loginPassword" placeholder="Ҳадди ақал 6 аломат" />
+        </div>
+        <button type="button" class="btn btn-primary" onclick="loginUser()">Ворид шудан</button>
+        <div id="loginErrorBox" class="status-msg"></div>
+        <div class="auth-switch">
+          Аккаунт надоред? <a onclick="toggleAuthMode('register')">Бақайдгирӣ</a>
+        </div>
+      </div>
+
+      <div id="registerFormBox" class="hidden">
+        <div style="background:#fdf2f5;padding:10px;border-radius:10px;font-size:12px;color:#7c1d3e;margin-bottom:12px;">
+          Ҳамаи майдонҳоро пур кунед. Баъди бақайдгирӣ ба Email-и шумо пайванди тасдиқ фиристода мешавад.
+        </div>
+        <div class="form-group">
+          <label>Email (барои тасдиқ) *</label>
+          <input type="email" id="regEmail" placeholder="example@gmail.com" />
+        </div>
+        <div class="form-group">
+          <label>Парол (ҳадди ақал 6 аломат) *</label>
+          <input type="password" id="regPassword" placeholder="******" />
+        </div>
+        <div class="form-group">
+          <label>Рақами телефон (танҳо барои маъмур) *</label>
+          <div class="phone-row">
+            <select id="regPhoneCode" class="phone-code">
+              <option value="+992">🇹🇯 +992</option>
+              <option value="+7">🇷🇺 +7</option>
+              <option value="+998">🇺🇿 +998</option>
+              <option value="+996">🇰🇬 +996</option>
+              <option value="">Дигар</option>
+            </select>
+            <input type="tel" id="regPhone" placeholder="900123456" />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label>Синну сол (сола) *</label>
+            <input type="number" id="regAge" min="18" max="80" placeholder="25" />
+          </div>
+          <div class="form-group">
+            <label>Қад (см) *</label>
+            <input type="number" id="regHeight" min="120" max="230" placeholder="170" />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label>Вазн (кг) *</label>
+            <input type="number" id="regWeight" min="35" max="200" placeholder="65" />
+          </div>
+          <div class="form-group">
+            <label>Маълумот *</label>
+            <select id="regEducation">
+              <option value="">Интихоб кунед...</option>
+              <option value="Миёна">Миёна</option>
+              <option value="Миёнаи махсус">Миёнаи махсус</option>
+              <option value="Олӣ">Олӣ</option>
+              <option value="Олии нопурра">Олии нопурра</option>
+              <option value="Донишҷӯ">Донишҷӯ</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Касбу кор *</label>
+          <input type="text" id="regJob" placeholder="Масалан: Муаллим, Муҳандис..." />
+        </div>
+        <div class="form-group">
+          <label>Ҷои истиқомат *</label>
+          <input type="text" id="regCity" placeholder="Масалан: ш. Душанбе" />
+        </div>
+        <div class="form-group">
+          <label>Ҳолати оилавӣ *</label>
+          <select id="regMaritalStatus">
+            <option value="">Интихоб кунед...</option>
+            <option value="Муҷаррад">Муҷаррад</option>
+            <option value="Оиладор">Оиладор</option>
+            <option value="Ҷудошуда">Ҷудошуда</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Маълумот оиди фарзандон (чанд фарзанд доред?) *</label>
+          <select id="regChildrenCount" onchange="onRegChildrenChange()">
+            <option value="Надорам">Надорам</option>
+            <option value="1 фарзанд">1 фарзанд</option>
+            <option value="2 фарзанд">2 фарзанд</option>
+            <option value="3 фарзанд">3 фарзанд</option>
+            <option value="4 фарзанд">4 фарзанд</option>
+            <option value="Аз 4 зиёд">Аз 4 зиёд</option>
+          </select>
+        </div>
+        <div class="form-group hidden" id="regChildrenWithBox">
+          <label>Фарзандони шумо бо кӣ зиндагӣ мекунанд? *</label>
+          <input type="text" id="regChildrenWith" placeholder="Масалан: Бо ман / Бо модарашон" />
+        </div>
+        <div class="form-group">
+          <label>Маълумот оиди манзили зист *</label>
+          <select id="regHousing">
+            <option value="">Интихоб кунед...</option>
+            <option value="Ҳавлӣ">Ҳавлӣ</option>
+            <option value="Квартира">Квартира</option>
+            <option value="Иҷорашин">Иҷорашин</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Дар манзили зист бо кӣ зиндагӣ мекунед? *</label>
+          <input type="text" id="regLivingWith" placeholder="Масалан: Танҳо / Бо волидон" />
+        </div>
+
+        <button type="button" class="btn btn-primary" onclick="registerUser()">Бақайдгирӣ</button>
+        <div class="auth-switch">
+          Аллакай аккаунт доред? <a onclick="toggleAuthMode('login')">Ворид шудан</a>
+        </div>
+      </div>
+
+      <div id="verifyEmailBox" class="hidden" style="text-align:center;">
+        <div style="font-size:40px;margin-bottom:8px;">📩</div>
+        <h3 style="margin:0 0 8px;color:#7c1d3e;">Email-ро тасдиқ кунед</h3>
+        <p style="font-size:13px;color:#444;line-height:1.5;margin-bottom:14px;">
+          Ба суроғаи <b id="verifyEmailAddress"></b> паёми тасдиқ фиристода шуд. Ба почтаи худ даромада, пайвандро пахш кунед (бахши «Спам»-ро низ бинед).
+        </p>
+        <button type="button" class="btn btn-primary" onclick="checkEmailVerified()" style="margin-bottom:8px;">✅ Тасдиқ кардам (Ворид шудан)</button>
+        <button type="button" class="btn btn-outline" onclick="resendVerificationEmail()" style="width:100%;margin-bottom:8px;">🔄 Дубора фиристодани паём</button>
+        <button type="button" class="btn btn-outline" onclick="logoutUser()" style="width:100%;color:#dc2626;">Баромадан</button>
+      </div>
+
+      <div id="bannedBox" class="hidden" style="text-align:center;">
+        <div style="font-size:40px;margin-bottom:8px;">🚫</div>
+        <h3 style="margin:0 0 8px;color:#dc2626;">Аккаунт баста шудааст</h3>
+        <p style="font-size:13px;color:#444;line-height:1.5;margin-bottom:14px;">
+          Бинобар вайрон кардани қоидаҳои барнома, дастрасии шумо маҳдуд карда шуд.
+        </p>
+        <button type="button" class="btn btn-outline" onclick="logoutUser()" style="width:100%;">Баромадан</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="header">
+    <div class="brand">
+      <div class="logo-box">🏠</div>
+      <div class="brand-title"><h1>Кошонаи Бахт</h1><p>Оиладоршавӣ</p></div>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <span class="counter-badge" id="totalCounter">0</span>
+      <button type="button" class="btn btn-sm btn-outline" onclick="logoutUser()">Баромад</button>
+    </div>
+  </header>
+
+  <div class="tabs">
+    <button type="button" id="tabBtn_list" class="tab-btn active" onclick="switchTab('list')">📋 Рӯйхат</button>
+    <button type="button" id="tabBtn_chats" class="tab-btn" onclick="switchTab('chats')">💬 Паёмҳо</button>
+    <button type="button" id="tabBtn_contactAdmin" class="tab-btn user-only" onclick="openAdminChat()">🆘 Тамос бо Админ</button>
+    <button type="button" id="tabBtn_add" class="tab-btn admin-only hidden" onclick="switchTab('add')">➕ Анкетаи нав</button>
+    <button type="button" id="tabBtn_backup" class="tab-btn admin-only hidden" onclick="switchTab('backup')">💾 Захира</button>
+    <button type="button" id="tabBtn_users" class="tab-btn admin-only hidden" onclick="switchTab('users')">👥 Корбарон</button>
+    <button type="button" id="tabBtn_reports" class="tab-btn admin-only hidden" onclick="switchTab('reports')">⚠️ Шикоятҳо</button>
+  </div>
+
+  <!-- ВКЛАДКА 1: СПИСОК АНКЕТ -->
+  <div id="tab_list" class="tab-section container">
+    <div class="search-box">
+      <input type="search" id="searchInput" placeholder="Ҷустуҷӯ (рақам, шаҳр, синну сол...)" oninput="renderAnketas()" />
+    </div>
+    <div class="filter-bar">
+      <button type="button" class="filter-pill active" onclick="setFilter('all', this)">Ҳама</button>
+      <button type="button" class="filter-pill" onclick="setFilter('female', this)">👩 Зан / Духтар</button>
+      <button type="button" class="filter-pill" onclick="setFilter('male', this)">👨 Мард / Ҷавон</button>
+      <button type="button" class="filter-pill admin-only hidden" onclick="setFilter('archive', this)">📦 Архив</button>
+    </div>
+    <div id="anketasListContainer"></div>
+  </div>
+
+  <!-- ВКЛАДКА 2: МОИ СООБЩЕНИЯ -->
+  <div id="tab_chats" class="tab-section hidden container">
+    <div class="card-header"><h2>💬 Паёмҳо (Гуфтугӯҳо)</h2></div>
+    <div id="chatsListContainer"></div>
+  </div>
+
+  <!-- ВКЛАДКА 3: ДОБАВЛЕНИЕ / РЕДАКТИРОВАНИЕ АНКЕТЫ (ТОЛЬКО АДМИН) -->
+  <div id="tab_add" class="tab-section hidden container admin-only">
+    <div class="card">
+      <div class="card-header">
+        <h2 id="formTitle">➕ Анкетаи нав</h2>
+        <button type="button" class="btn btn-sm btn-outline" onclick="resetAnketaForm()">Аз нав</button>
+      </div>
+      <input type="hidden" id="editAnketaId" />
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label>Рақами анкета (№) *</label>
+          <input type="number" id="fNumber" placeholder="Масалан: 105" />
+        </div>
+        <div class="form-group">
+          <label>Ҷинс *</label>
+          <select id="fGender">
+            <option value="Зан">Зан</option>
+            <option value="Духтар">Духтар</option>
+            <option value="Мард">Мард</option>
+            <option value="Ҷавон">Ҷавон</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label>Ном (танҳо барои Админ)</label>
+          <input type="text" id="fName" placeholder="Ном пинҳон мемонад" />
+        </div>
+        <div class="form-group">
+          <label>Синну сол (сола) *</label>
+          <input type="number" id="fAge" placeholder="25" />
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label>Қад (см)</label>
+          <input type="number" id="fHeight" placeholder="170" />
+        </div>
+        <div class="form-group">
+          <label>Вазн (кг)</label>
+          <input type="number" id="fWeight" placeholder="65" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Ҷои истиқомат *</label>
+        <input type="text" id="fCity" placeholder="ш. Душанбе" />
+      </div>
+
+      <div class="form-group">
+        <label>Маълумоти пурраи анкета (матн барои нашр) *</label>
+        <textarea id="fFullText" rows="6" placeholder="Маълумот дар бораи номзад ва талабот..."></textarea>
+      </div>
+
+      <div class="private-info">
+        <div style="margin-bottom:8px;color:#7c1d3e;">🔒 Тамосҳои шахсӣ (Дар нашр пинҳон)</div>
+        <div class="form-group">
+          <label>Email-и соҳиби анкета (барои гирифтани паёмҳо)</label>
+          <input type="email" id="fOwnerEmail" placeholder="owner@gmail.com (агар холӣ бошад — ба Админ меояд)" />
+        </div>
+        <div class="form-group">
+          <label>Телефон / WhatsApp / Telegram</label>
+          <input type="text" id="fPhone" placeholder="+992..." />
+        </div>
+        <div class="form-group">
+          <label>Facebook / Қайди дохилии маъмур</label>
+          <input type="text" id="fNote" placeholder="Ссылкаи FB ё эзоҳ" />
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-primary" style="margin-top:12px;" onclick="saveAnketa()">💾 Сабт кардани анкета</button>
+    </div>
+  </div>
+
+  <!-- ВКЛАДКА 4: ЗАХИРА / ПОЛЬЗОВАТЕЛИ / ЖАЛОБЫ (ТОЛЬКО АДМИН) -->
+  <div id="tab_backup" class="tab-section hidden container admin-only">
+    <div class="card">
+      <div class="card-header"><h2>💾 Захираи маълумот (JSON)</h2></div>
+      <button type="button" class="btn btn-outline" onclick="exportAnketasJSON()">📤 Нусхабардории JSON</button>
+    </div>
+  </div>
+
+  <div id="tab_users" class="tab-section hidden container admin-only">
+    <div class="card-header"><h2>👥 Корбарон (<span id="totalUsersCount">0</span>)</h2></div>
+    <div id="adminUsersList"></div>
+  </div>
+
+  <div id="tab_reports" class="tab-section hidden container admin-only">
+    <div class="card-header"><h2>⚠️ Шикоятҳо</h2></div>
+    <div id="adminReportsList"></div>
+  </div>
+
+  <!-- МОДАЛЬНОЕ ОКНО ЧАТА -->
+  <div id="chatModal" class="hidden" style="position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:9999;display:flex;align-items:center;justify-content:center;padding:12px;">
+    <div style="background:#fff;width:100%;max-width:480px;height:85vh;border-radius:16px;display:flex;flex-direction:column;overflow:hidden;">
+      <div style="background:#7c1d3e;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;">
+        <div>
+          <div id="chatModalTitle" style="font-weight:700;font-size:15px;">Анкета №...</div>
+          <div style="font-size:11px;opacity:0.85;">Гуфтугӯи махфӣ (Анонимӣ)</div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button type="button" onclick="submitReport('', '')" style="background:rgba(255,255,255,0.2);border:none;color:#fff;padding:6px 10px;border-radius:8px;font-size:12px;cursor:pointer;">⚠️ Шикоят</button>
+          <button type="button" onclick="closeChatModal()" style="background:transparent;border:none;color:#fff;font-size:20px;cursor:pointer;">✕</button>
+        </div>
+      </div>
+      <div id="chatModalCard" style="background:#fdf2f5;border-bottom:1px solid #e0d6d9;padding:8px 14px;font-size:12px;color:#333;white-space:pre-line;"></div>
+      <div style="background:#fff8e7;border-bottom:1px solid #ffe0a3;padding:6px 12px;font-size:11px;color:#6b4c00;text-align:center;">
+        🧪 Реҷаи санҷишӣ: дар оянда пеш аз кушодани чат пардохт (5–20 сомонӣ) фаъол мешавад
+      </div>
+      <div id="chatMessagesBox" style="flex:1;overflow-y:auto;padding:14px;background:#faf7f8;"></div>
+      <div style="padding:10px;border-top:1px solid #e0d6d9;background:#fff;display:flex;gap:8px;">
+        <input type="text" id="chatMessageInput" placeholder="Паёми худро нависед..." onkeydown="if(event.key==='Enter') sendChatMessage()" style="flex:1;padding:10px 12px;border:1px solid #e0d6d9;border-radius:20px;font-size:14px;outline:none;" />
+        <button type="button" onclick="sendChatMessage()" style="background:#7c1d3e;color:#fff;border:none;border-radius:50%;width:42px;height:42px;font-size:16px;cursor:pointer;">➤</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FIREBASE SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyD9yZ1xZQgFYfiNP5zS65NVihQx28-kcUUY",
+      authDomain: "koshonai-bakht.firebaseapp.com",
+      projectId: "koshonai-bakht",
+      storageBucket: "koshonai-bakht.firebasestorage.app",
+      messagingSenderId: "370187453800",
+      appId: "1:370187453800:web:8a0ed60a0c139967dd82dd",
+      measurementId: "G-47CVKDRXCB"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+
+    const ADMIN_EMAIL = "nikohtjk@gmail.com";
+    let currentUser = null;
+    let currentUserProfile = null;
+    let allAnketas = [];
+    let currentFilter = 'all';
+    let unsubAnketas = null;
+
+    function isAdmin() {
+      return Boolean(currentUser && currentUser.email && currentUser.email.toLowerCase() === ADMIN_EMAIL.toLowerCase());
+    }
+
+    function showLoginError(msg) {
+      const box = document.getElementById('loginErrorBox');
+      if (box) box.textContent = msg || '';
+    }
+
+    function toggleAuthMode(mode) {
+      showLoginError('');
+      document.getElementById('loginFormBox').classList.toggle('hidden', mode !== 'login');
+      document.getElementById('registerFormBox').classList.toggle('hidden', mode !== 'register');
+      document.getElementById('verifyEmailBox').classList.add('hidden');
+      document.getElementById('bannedBox').classList.add('hidden');
+    }
+
+    function onRegChildrenChange() {
+      const val = document.getElementById('regChildrenCount').value;
+      document.getElementById('regChildrenWithBox').classList.toggle('hidden', val === 'Надорам');
+    }
+
+    async function registerUser() {
+      const email = document.getElementById('regEmail').value.trim();
+      const password = document.getElementById('regPassword').value;
+      const phone = document.getElementById('regPhoneCode').value + document.getElementById('regPhone').value.trim();
+      const age = document.getElementById('regAge').value.trim();
+      const height = document.getElementById('regHeight').value.trim();
+      const weight = document.getElementById('regWeight').value.trim();
+      const education = document.getElementById('regEducation').value;
+      const job = document.getElementById('regJob').value.trim();
+      const city = document.getElementById('regCity').value.trim();
+      const maritalStatus = document.getElementById('regMaritalStatus').value;
+      const childrenCount = document.getElementById('regChildrenCount').value;
+      const childrenWith = childrenCount === 'Надорам' ? 'Надорад' : document.getElementById('regChildrenWith').value.trim();
+      const housing = document.getElementById('regHousing').value;
+      const livingWith = document.getElementById('regLivingWith').value.trim();
+
+      if (!email || password.length < 6 || !document.getElementById('regPhone').value.trim() ||
+          !age || !height || !weight || !education || !job || !city || !maritalStatus ||
+          (childrenCount !== 'Надорам' && !childrenWith) || !housing || !livingWith) {
+        alert('Лутфан ҳамаи майдонҳои ҳатмиро пур кунед!');
+        return;
+      }
+
+      try {
+        const cred = await auth.createUserWithEmailAndPassword(email, password);
+        await db.collection('users').doc(cred.user.uid).set({
+          uid: cred.user.uid,
+          email: email.toLowerCase(),
+          phone: phone,
+          age: Number(age),
+          height: Number(height),
+          weight: Number(weight),
+          education: education,
+          job: job,
+          city: city,
+          maritalStatus: maritalStatus,
+          childrenCount: childrenCount,
+          childrenWith: childrenWith,
+          housing: housing,
+          livingWith: livingWith,
+          banned: false,
+          createdAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+        await cred.user.sendEmailVerification();
+      } catch (e) {
+        alert('Хатогӣ ҳангоми бақайдгирӣ: ' + e.message);
+      }
+    }
+
+    async function loginUser() {
+      showLoginError('');
+      const email = document.getElementById('loginEmail').value.trim();
+      const password = document.getElementById('loginPassword').value;
+      if (!email || !password) {
+        showLoginError('Email ва паролро ворид кунед!');
+        alert('Email ва паролро ворид кунед!');
+        return;
+      }
+      try {
+        await auth.signInWithEmailAndPassword(email, password);
+      } catch (e) {
+        showLoginError('Хатогӣ: ' + e.message);
+        alert('Хатогӣ: ' + e.message);
+      }
+    }
+
+    async function checkEmailVerified() {
+      if (!auth.currentUser) return;
+      await auth.currentUser.reload();
+      if (auth.currentUser.emailVerified) {
+        initAppAfterAuth(auth.currentUser);
+      } else {
+        alert('Email ҳоло тасдиқ нашудааст. Лутфан ба почтаи худ даромада, пайвандро пахш кунед.');
+      }
+    }
+
+    async function resendVerificationEmail() {
+      if (!auth.currentUser) return;
+      try {
+        await auth.currentUser.sendEmailVerification();
+        alert('Паёми тасдиқ дубора фиристода шуд!');
+      } catch (e) {
+        alert('Хатогӣ: ' + e.message);
+      }
+    }
+
+    function logoutUser() {
+      if (unsubAnketas) { unsubAnketas(); unsubAnketas = null; }
+      closeChatModal();
+      auth.signOut();
+    }
+
+    auth.onAuthStateChanged(async (user) => {
+      currentUser = user;
+      if (!user) {
+        if (unsubAnketas) { unsubAnketas(); unsubAnketas = null; }
+        document.getElementById('authScreen').classList.remove('hidden');
+        toggleAuthMode('login');
+        return;
+      }
+
+      if (!user.emailVerified && !isAdmin()) {
+        document.getElementById('authScreen').classList.remove('hidden');
+        document.getElementById('loginFormBox').classList.add('hidden');
+        document.getElementById('registerFormBox').classList.add('hidden');
+        document.getElementById('bannedBox').classList.add('hidden');
+        document.getElementById('verifyEmailBox').classList.remove('hidden');
+        document.getElementById('verifyEmailAddress').textContent = user.email;
+        return;
+      }
+
+      await initAppAfterAuth(user);
+    });
+
+    async function initAppAfterAuth(user) {
+      try {
+        const userDoc = await db.collection('users').doc(user.uid).get();
+        currentUserProfile = userDoc.exists ? userDoc.data() : null;
+      } catch (e) {
+        currentUserProfile = null;
+      }
+
+      if (currentUserProfile && currentUserProfile.banned && !isAdmin()) {
+        document.getElementById('authScreen').classList.remove('hidden');
+        document.getElementById('loginFormBox').classList.add('hidden');
+        document.getElementById('registerFormBox').classList.add('hidden');
+        document.getElementById('verifyEmailBox').classList.add('hidden');
+        document.getElementById('bannedBox').classList.remove('hidden');
+        return;
+      }
+
+      document.getElementById('authScreen').classList.add('hidden');
+
+      document.querySelectorAll('.admin-only').forEach(el => {
+        el.classList.toggle('hidden', !isAdmin());
+      });
+      document.querySelectorAll('.user-only').forEach(el => {
+        el.classList.toggle('hidden', isAdmin());
+      });
+
+      subscribeAnketas();
+      switchTab('list');
+    }
+
+    function switchTab(tabName) {
+      if (!isAdmin() && ['add', 'backup', 'users', 'reports'].includes(tabName)) {
+        tabName = 'list';
+      }
+
+      document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
+      const targetSec = document.getElementById('tab_' + tabName);
+      if (targetSec) targetSec.classList.remove('hidden');
+
+      document.querySelectorAll('.tabs .tab-btn').forEach(btn => btn.classList.remove('active'));
+      const activeBtn = document.getElementById('tabBtn_' + tabName);
+      if (activeBtn) activeBtn.classList.add('active');
+
+      if (tabName === 'list') renderAnketas();
+      if (tabName === 'chats') loadMyChats();
+      if (tabName === 'users') loadAllUsers();
+      if (tabName === 'reports') loadAllReports();
+    }
+
+    function setFilter(filterKey, btnEl) {
+      currentFilter = filterKey;
+      document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      renderAnketas();
+    }
+
+    function subscribeAnketas() {
+      if (unsubAnketas) unsubAnketas();
+      unsubAnketas = db.collection('anketas').onSnapshot(snap => {
+        allAnketas = [];
+        snap.forEach(doc => {
+          allAnketas.push({ id: doc.id, ...doc.data() });
+        });
+        allAnketas.sort((a, b) => Number(b.number || 0) - Number(a.number || 0));
+        const activeCount = allAnketas.filter(a => !a.archived).length;
+        document.getElementById('totalCounter').textContent = String(activeCount);
+        renderAnketas();
+      }, err => {
+        console.error('subscribeAnketas error:', err);
+      });
+    }
+
+    function renderAnketas() {
+      const container = document.getElementById('anketasListContainer');
+      if (!container) return;
+
+      const query = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
+      const filtered = allAnketas.filter(item => {
+        const isArch = Boolean(item.archived);
+        if (currentFilter === 'archive') {
+          if (!isAdmin() || !isArch) return false;
+        } else {
+          if (isArch) return false;
+          const g = String(item.gender || '').toLowerCase();
+          if (currentFilter === 'female' && !['зан', 'духтар', 'female'].includes(g)) return false;
+          if (currentFilter === 'male' && !['мард', 'ҷавон', 'male'].includes(g)) return false;
+        }
+
+        if (!query) return true;
+        const searchable = [
+          item.number,
+          item.gender,
+          isAdmin() ? item.name : '',
+          item.age,
+          item.height,
+          item.weight,
+          item.city,
+          item.fullText
+        ].join(' ').toLowerCase();
+        return searchable.includes(query);
+      });
+
+      if (!filtered.length) {
+        container.innerHTML = '<div class="card" style="text-align:center;color:#6b6b6b;">Анкета ёфт нашуд.</div>';
+        return;
+      }
+
+      container.innerHTML = '';
+      filtered.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'anketa-item';
+        div.onclick = (e) => {
+          if (e.target.closest('button')) return;
+          div.classList.toggle('expanded');
+        };
+
+        const metaParts = [];
+        if (item.gender) metaParts.push(esc(item.gender));
+        if (item.age) metaParts.push(`${esc(item.age)} с.`);
+        if (item.height) metaParts.push(`${esc(item.height)} см`);
+        if (item.weight) metaParts.push(`${esc(item.weight)} кг`);
+        if (item.city) metaParts.push(esc(item.city));
+
+        const adminPrivateHtml = isAdmin() ? `
+          <div class="private-info">
+            <div>🔒 <b>Ном:</b> ${esc(item.name || '—')}</div>
+            <div>📧 <b>Email соҳиб:</b> ${esc(item.ownerEmail || ADMIN_EMAIL)}</div>
+            <div>📞 <b>Тамос:</b> ${esc(item.phone || '—')}</div>
+            <div>📝 <b>Қайд:</b> ${esc(item.note || '—')}</div>
+          </div>
+        ` : '';
+
+        const adminActionsHtml = isAdmin() ? `
+          <button type="button" class="btn btn-sm btn-outline" onclick="editAnketa('${item.id}')">✏️ Таҳрир</button>
+          <button type="button" class="btn btn-sm btn-outline" onclick="toggleArchiveAnketa('${item.id}', ${!item.archived})">${item.archived ? '📤 Барқарор' : '📦 Архив'}</button>
+          <button type="button" class="btn btn-sm btn-danger" onclick="deleteAnketa('${item.id}')">🗑 Нест</button>
+        ` : '';
+
+        div.innerHTML = `
+          <div class="anketa-top">
+            <div>
+              <span class="badge">№ ${esc(item.number || '—')}</span>
+              <span style="margin-left:8px;font-size:13px;font-weight:600;color:#333;">${metaParts.join(' • ')}</span>
+            </div>
+            <span style="font-size:12px;color:#6b6b6b;">▼</span>
+          </div>
+          <div class="anketa-details">
+            <div class="anketa-body">${esc(item.fullText || '')}</div>
+            ${adminPrivateHtml}
+            <div class="anketa-actions">
+              <button type="button" class="btn btn-sm btn-outline" onclick="openAnketaChat('${item.id}')">💬 Навиштани паём</button>
+              <button type="button" class="btn btn-sm btn-outline" onclick="submitReport('${item.id}', '${esc(item.ownerEmail || ADMIN_EMAIL)}')">⚠️ Шикоят</button>
+              ${adminActionsHtml}
+            </div>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function resetAnketaForm() {
+      document.getElementById('formTitle').textContent = '➕ Анкетаи нав';
+      document.getElementById('editAnketaId').value = '';
+      document.getElementById('fNumber').value = '';
+      document.getElementById('fGender').value = 'Зан';
+      document.getElementById('fName').value = '';
+      document.getElementById('fAge').value = '';
+      document.getElementById('fHeight').value = '';
+      document.getElementById('fWeight').value = '';
+      document.getElementById('fCity').value = '';
+      document.getElementById('fFullText').value = '';
+      document.getElementById('fOwnerEmail').value = '';
+      document.getElementById('fPhone').value = '';
+      document.getElementById('fNote').value = '';
+    }
+
+    function editAnketa(id) {
+      if (!isAdmin()) return;
+      const item = allAnketas.find(a => a.id === id);
+      if (!item) return;
+
+      document.getElementById('formTitle').textContent = `✏️ Таҳрири анкета №${item.number || ''}`;
+      document.getElementById('editAnketaId').value = item.id;
+      document.getElementById('fNumber').value = item.number || '';
+      document.getElementById('fGender').value = item.gender || 'Зан';
+      document.getElementById('fName').value = item.name || '';
+      document.getElementById('fAge').value = item.age || '';
+      document.getElementById('fHeight').value = item.height || '';
+      document.getElementById('fWeight').value = item.weight || '';
+      document.getElementById('fCity').value = item.city || '';
+      document.getElementById('fFullText').value = item.fullText || '';
+      document.getElementById('fOwnerEmail').value = item.ownerEmail || '';
+      document.getElementById('fPhone').value = item.phone || '';
+      document.getElementById('fNote').value = item.note || '';
+      switchTab('add');
+    }
+
+    async function saveAnketa() {
+      if (!isAdmin()) return;
+      const editId = document.getElementById('editAnketaId').value.trim();
+      const number = Number(document.getElementById('fNumber').value.trim());
+      const gender = document.getElementById('fGender').value;
+      const name = document.getElementById('fName').value.trim();
+      const age = Number(document.getElementById('fAge').value.trim());
+      const height = document.getElementById('fHeight').value.trim() ? Number(document.getElementById('fHeight').value.trim()) : null;
+      const weight = document.getElementById('fWeight').value.trim() ? Number(document.getElementById('fWeight').value.trim()) : null;
+      const city = document.getElementById('fCity').value.trim();
+      const fullText = document.getElementById('fFullText').value.trim();
+      const ownerEmail = document.getElementById('fOwnerEmail').value.trim().toLowerCase() || ADMIN_EMAIL.toLowerCase();
+      const phone = document.getElementById('fPhone').value.trim();
+      const note = document.getElementById('fNote').value.trim();
+
+      if (!number || !gender || !age || !city || !fullText) {
+        alert('Лутфан майдонҳои ҳатмиро (*) пур кунед!');
+        return;
+      }
+
+      const payload = {
+        number,
+        gender,
+        name,
+        age,
+        height,
+        weight,
+        city,
+        fullText,
+        ownerEmail,
+        phone,
+        note,
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+      };
+
+      try {
+        if (editId) {
+          await db.collection('anketas').doc(editId).update(payload);
+        } else {
+          payload.archived = false;
+          payload.createdAt = firebase.firestore.FieldValue.serverTimestamp();
+          await db.collection('anketas').add(payload);
+        }
+        resetAnketaForm();
+        switchTab('list');
+        alert('✅ Анкета сабт шуд!');
+      } catch (e) {
+        alert('Хатогӣ ҳангоми сабт: ' + e.message);
+      }
+    }
+
+    async function toggleArchiveAnketa(id, nextArchived) {
+      if (!isAdmin()) return;
+      try {
+        await db.collection('anketas').doc(id).update({ archived: Boolean(nextArchived) });
+      } catch (e) {
+        alert('Хатогӣ: ' + e.message);
+      }
+    }
+
+    async function deleteAnketa(id) {
+      if (!isAdmin() || !confirm('Анкета нест карда шавад?')) return;
+      try {
+        await db.collection('anketas').doc(id).delete();
+      } catch (e) {
+        alert('Хатогӣ: ' + e.message);
+      }
+    }
+
+    function exportAnketasJSON() {
+      if (!isAdmin()) return;
+      const dataStr = JSON.stringify(allAnketas, null, 2);
+      const blob = new Blob([dataStr], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'koshonai-bakht-anketas.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function buildSenderCard() {
+      if (!currentUserProfile) return '';
+      return [
+        `Син: ${currentUserProfile.age || '—'} с.`,
+        `Қад/Вазн: ${currentUserProfile.height || '—'} см / ${currentUserProfile.weight || '—'} кг`,
+        `Шаҳр: ${currentUserProfile.city || '—'}`,
+        `Оила: ${currentUserProfile.maritalStatus || '—'}`
+      ].join(' | ');
+    }
+
+    async function openAnketaChat(ankId) {
+      if (!currentUser) return;
+      const ank = allAnketas.find(a => a.id === ankId);
+      if (!ank) return;
+
+      const me = currentUser.email.toLowerCase();
+      const owner = (ank.ownerEmail || ADMIN_EMAIL).toLowerCase();
+      const chatId = `ank_${ank.id}_${me.replace(/[^a-z0-9]/g, '_')}`;
+      const ref = db.collection('chats').doc(chatId);
+      const snap = await ref.get();
+
+      const participants = Array.from(new Set([me, owner, ADMIN_EMAIL.toLowerCase()]));
+      const cardText = `№ ${ank.number || ''} • ${ank.gender || ''} • ${ank.age || ''} с. • ${ank.city || ''}`;
+
+      if (!snap.exists) {
+        await ref.set({
+          chatId,
+          type: 'anketa',
+          anketaId: ank.id,
+          anketaNumber: ank.number || '',
+          ownerEmail: owner,
+          senderEmail: me,
+          senderCard: buildSenderCard(),
+          participants,
+          lastMessage: '',
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+      }
+      openChatModal(chatId, `Анкета №${ank.number || ''}`, cardText, owner, ank.id);
+    }
+
+    async function openAdminChat() {
+      if (!currentUser) return;
+      const me = currentUser.email.toLowerCase();
+      const admin = ADMIN_EMAIL.toLowerCase();
+      const chatId = `admin_${me.replace(/[^a-z0-9]/g, '_')}`;
+      const ref = db.collection('chats').doc(chatId);
+      const snap = await ref.get();
+
+      if (!snap.exists) {
+        await ref.set({
+          chatId,
+          type: 'admin',
+          ownerEmail: admin,
+          senderEmail: me,
+          senderCard: buildSenderCard(),
+          participants: Array.from(new Set([me, admin])),
+          lastMessage: '',
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+      }
+      openChatModal(chatId, 'Тамос бо Админ', 'Саволи худро ба маъмур нависед.', admin, '');
+    }
+
+    let activeChatId = null, activeTarget = null, activeAnkId = null, unsubMsg = null;
+
+    function openChatModal(chatId, title, card, target, ankId) {
+      activeChatId = chatId; activeTarget = target; activeAnkId = ankId || '';
+      document.getElementById('chatModalTitle').textContent = title;
+      document.getElementById('chatModalCard').textContent = card;
+      document.getElementById('chatModal').classList.remove('hidden');
+      const box = document.getElementById('chatMessagesBox');
+      box.innerHTML = 'Боргирӣ...';
+      if (unsubMsg) unsubMsg();
+      unsubMsg = db.collection('chats').doc(chatId).collection('messages').orderBy('createdAt', 'asc').onSnapshot(snap => {
+        box.innerHTML = snap.empty ? 'Паёме нест. Нависед!' : '';
+        snap.forEach(d => {
+          const m = d.data();
+          const mine = m.senderUid === currentUser.uid;
+          const div = document.createElement('div');
+          div.style.cssText = `max-width:80%;padding:10px 12px;border-radius:12px;margin-bottom:8px;font-size:14px;word-break:break-word;${mine ? 'background:#7c1d3e;color:#fff;margin-left:auto;' : 'background:#f1ecee;color:#222;margin-right:auto;'}`;
+          div.textContent = m.text;
+          box.appendChild(div);
+        });
+        box.scrollTop = box.scrollHeight;
+      });
+    }
+
+    function closeChatModal() {
+      document.getElementById('chatModal').classList.add('hidden');
+      if (unsubMsg) { unsubMsg(); unsubMsg = null; }
+      activeChatId = null;
+    }
+
+    async function sendChatMessage() {
+      if (!activeChatId || !currentUser || (currentUserProfile && currentUserProfile.banned)) return;
+      const inp = document.getElementById('chatMessageInput');
+      const text = inp.value.trim();
+      if (!text) return;
+      inp.value = '';
+      const ref = db.collection('chats').doc(activeChatId);
+      await ref.collection('messages').add({ text, senderUid: currentUser.uid, senderEmail: currentUser.email.toLowerCase(), createdAt: firebase.firestore.FieldValue.serverTimestamp() });
+      await ref.update({ lastMessage: text, updatedAt: firebase.firestore.FieldValue.serverTimestamp() });
+    }
+
+    function loadMyChats() {
+      const box = document.getElementById('chatsListContainer');
+      const me = currentUser.email.toLowerCase();
+      const q = isAdmin() ? db.collection('chats').orderBy('updatedAt', 'desc').limit(100) : db.collection('chats').where('participants', 'array-contains', me);
+      q.onSnapshot(snap => {
+        box.innerHTML = snap.empty ? 'Гуфтугӯ нест.' : '';
+        const list = [];
+        snap.forEach(d => list.push(d.data()));
+        list.sort((a, b) => (b.updatedAt?.seconds || 0) - (a.updatedAt?.seconds || 0));
+        list.forEach(c => {
+          const amOwner = c.ownerEmail === me;
+          const title = c.type === 'admin' ? (isAdmin() ? `Ба Админ (${c.senderEmail})` : 'Тамос бо Админ') : (amOwner ? `Паём ба Анкета №${c.anketaNumber}` : `Анкета №${c.anketaNumber}`);
+          const card = amOwner ? (c.senderCard || '') : '';
+          const div = document.createElement('div');
+          div.className = 'card';
+          div.style.cursor = 'pointer';
+          div.innerHTML = `<div style="display:flex;justify-content:space-between;margin-bottom:6px;"><strong style="color:#7c1d3e;">${esc(title)}</strong><span class="badge">💬</span></div>${card ? `<div style="font-size:12px;color:#555;background:#fdf2f5;padding:6px;border-radius:6px;margin-bottom:6px;white-space:pre-line;">${esc(card)}</div>` : ''}<div style="font-size:13px;color:#333;">${esc(c.lastMessage || '...')}</div>`;
+          div.onclick = () => openChatModal(c.chatId, title, card, amOwner ? c.senderEmail : c.ownerEmail, c.anketaId);
+          box.appendChild(div);
+        });
+      });
+    }
+
+    async function submitReport(ankId, targetEmail) {
+      if (!currentUser) return;
+      const reason = prompt('Сабаби шикоятро нависед:');
+      if (!reason || !reason.trim()) return;
+      await db.collection('reports').add({
+        reporterUid: currentUser.uid, reporterEmail: currentUser.email.toLowerCase(),
+        targetAnketaId: ankId || activeAnkId || '', targetEmail: targetEmail || activeTarget || '',
+        chatId: activeChatId || '', reason: reason.trim(), createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+      alert('✅ Шикоят ба маъмур фиристода шуд.');
+    }
+
+    function loadAllUsers() {
+      if (!isAdmin()) return;
+      const box = document.getElementById('adminUsersList');
+      db.collection('users').orderBy('createdAt', 'desc').onSnapshot(snap => {
+        document.getElementById('totalUsersCount').textContent = snap.size;
+        box.innerHTML = '';
+        snap.forEach(doc => {
+          const u = doc.data();
+          const ban = u.banned === true;
+          const div = document.createElement('div');
+          div.className = 'card';
+          div.innerHTML = `<div style="display:flex;justify-content:space-between;margin-bottom:6px;"><strong>${esc(u.email)}</strong><span class="badge">${ban ? '🚫 Баста' : '✅ Фаъол'}</span></div><div style="font-size:13px;line-height:1.5;margin-bottom:8px;"><b>Тел:</b> ${esc(u.phone)} | <b>Син/Қад/Вазн:</b> ${esc(u.age)}с / ${esc(u.height)}см / ${esc(u.weight)}кг<br><b>Маълумот/Касб:</b> ${esc(u.education)} / ${esc(u.job)} | <b>Шаҳр:</b> ${esc(u.city)}<br><b>Оила/Фарзанд:</b> ${esc(u.maritalStatus)} / ${esc(u.childrenCount)} (${esc(u.childrenWith)})<br><b>Манзил:</b> ${esc(u.housing)} (${esc(u.livingWith)})</div>${u.email !== ADMIN_EMAIL ? `<button class="btn btn-sm ${ban ? 'btn-outline' : 'btn-danger'}" onclick="toggleUserBan('${doc.id}',${!ban})">${ban ? '🔓 Кушодан' : '🚫 Блок кардан'}</button>` : ''}`;
+          box.appendChild(div);
+        });
+      });
+    }
+
+    async function toggleUserBan(uid, state) { if (isAdmin() && confirm('Тасдиқ мекунед?')) await db.collection('users').doc(uid).update({ banned: state }); }
+
+    function loadAllReports() {
+      if (!isAdmin()) return;
+      const box = document.getElementById('adminReportsList');
+      db.collection('reports').orderBy('createdAt', 'desc').onSnapshot(snap => {
+        box.innerHTML = snap.empty ? '<div class="card">Шикоят нест.</div>' : '';
+        snap.forEach(doc => {
+          const r = doc.data();
+          const div = document.createElement('div');
+          div.className = 'card';
+          div.innerHTML = `<div style="display:flex;justify-content:space-between;"><strong style="color:#dc2626;">⚠️ Шикоят</strong><button class="btn btn-sm btn-outline" onclick="db.collection('reports').doc('${doc.id}').delete()">Нест</button></div><div style="font-size:13px;margin-top:6px;"><b>Аз:</b> ${esc(r.reporterEmail)}<br><b>Ба:</b> ${esc(r.targetEmail)}<br><b>Сабаб:</b> ${esc(r.reason)}</div>`;
+          box.appendChild(div);
+        });
+      });
+    }
+
+    function esc(s) {
+      return s == null ? '' : String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+  </script>
+</body>
+</html>
