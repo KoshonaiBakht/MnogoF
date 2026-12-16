@@ -68,11 +68,9 @@
   </style>
 </head>
 <body>
-
   <div id="authScreen">
     <div class="auth-card">
       <h2>🏠 Кошонаи Бахт</h2>
-
       <div id="loginFormBox">
         <div class="form-group">
           <label>Email *</label>
@@ -201,7 +199,6 @@
           Аллакай аккаунт доред? <a onclick="toggleAuthMode('login')">Ворид шудан</a>
         </div>
       </div>
-
       <div id="verifyEmailBox" class="hidden" style="text-align:center;">
         <div style="font-size:40px;margin-bottom:8px;">📩</div>
         <h3 style="margin:0 0 8px;color:#7c1d3e;">Email-ро тасдиқ кунед</h3>
@@ -213,7 +210,6 @@
         <div id="verifyStatusBox" class="status-msg"></div>
         <button type="button" class="btn btn-outline" onclick="logoutUser()" style="width:100%;color:#dc2626;margin-top:6px;">Баромадан</button>
       </div>
-
       <div id="bannedBox" class="hidden" style="text-align:center;">
         <div style="font-size:40px;margin-bottom:8px;">🚫</div>
         <h3 style="margin:0 0 8px;color:#dc2626;">Аккаунт баста шудааст</h3>
@@ -243,7 +239,6 @@
       <button type="button" class="btn btn-outline btn-sm" style="background:rgba(255,255,255,0.2);color:#fff;border-color:rgba(255,255,255,0.4);" onclick="logoutUser()">Баромад</button>
     </div>
   </div>
-
   <div class="container">
     <div class="tabs">
       <button class="tab-btn active" onclick="switchTab('list')">📋 Рӯйхат</button>
@@ -254,7 +249,6 @@
       <button class="tab-btn admin-only hidden" id="usersTabBtn" onclick="switchTab('users')">👥 Корбарон</button>
       <button class="tab-btn admin-only hidden" id="reportsTabBtn" onclick="switchTab('reports')">⚠️ Шикоятҳо</button>
     </div>
-
     <div id="tab-list">
       <div class="search-box">
         <input type="search" id="searchInput" placeholder="Ҷустуҷӯ: рақам, шаҳр, синну сол..." oninput="renderList()" />
@@ -267,7 +261,6 @@
       </div>
       <div id="anketaListContainer"></div>
     </div>
-
     <div id="tab-chats" class="hidden">
       <div class="card">
         <div class="card-header">
@@ -277,7 +270,6 @@
         <div id="myChatsList"></div>
       </div>
     </div>
-
     <div id="tab-support" class="hidden">
       <div class="card">
         <div class="card-header">
@@ -293,7 +285,6 @@
         </div>
       </div>
     </div>
-
     <div id="tab-form" class="hidden">
       <div class="card" style="background: var(--accent-bg);">
         <div class="card-header">
@@ -306,7 +297,6 @@
         </div>
         <button type="button" class="btn btn-primary" style="padding: 10px;" onclick="parseMessengerText()">⚡ Таҳлил ва пур кардани анкета</button>
       </div>
-
       <form id="anketaForm" onsubmit="saveAnketa(event)">
         <input type="hidden" id="editId" value="" />
         <div class="card">
@@ -465,7 +455,6 @@
             <textarea id="requirements" required placeholder="Хислатҳо ва талаботи асосӣ..."></textarea>
           </div>
         </div>
-
         <div class="card" style="background:#fffdf6;border-color:#ffe0a3;">
           <div class="card-header">
             <h2>🔒 Тамосҳои шахсӣ (Дар нашр пинҳон)</h2>
@@ -514,7 +503,6 @@
         <button type="submit" class="btn btn-primary">💾 Сабт кардани анкета</button>
       </form>
     </div>
-
     <div id="tab-backup" class="hidden">
       <div class="card">
         <div class="card-header">
@@ -526,7 +514,6 @@
         </div>
       </div>
     </div>
-
     <div id="tab-users" class="hidden">
       <div class="card">
         <div class="card-header">
@@ -539,7 +526,6 @@
         <div id="usersListContainer"></div>
       </div>
     </div>
-
     <div id="tab-reports" class="hidden">
       <div class="card">
         <div class="card-header">
@@ -550,7 +536,6 @@
       </div>
     </div>
   </div>
-
   <div id="payModal" style="position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.75);z-index:10002;display:none;align-items:center;justify-content:center;padding:16px;">
     <div class="card" style="width:100%;max-width:400px;margin:0;text-align:center;">
       <div style="font-size:38px;margin-bottom:8px;">💳</div>
@@ -564,7 +549,6 @@
       <button type="button" class="btn btn-outline" style="width:100%;padding:12px;" onclick="closePayModal()">Бекор кардан</button>
     </div>
   </div>
-
   <div id="chatModal" style="position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.8);z-index:10003;display:none;align-items:center;justify-content:center;padding:12px;">
     <div class="card" style="width:100%;max-width:440px;margin:0;max-height:90vh;display:flex;flex-direction:column;">
       <div class="card-header" style="margin-bottom:8px;">
@@ -584,7 +568,6 @@
       </div>
     </div>
   </div>
-
   <div id="reportModal" style="position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.8);z-index:10004;display:none;align-items:center;justify-content:center;padding:16px;">
     <div class="card" style="width:100%;max-width:400px;margin:0;">
       <div class="card-header">
@@ -599,7 +582,6 @@
       <button type="button" class="btn btn-danger" style="width:100%;padding:12px;" onclick="submitReport()">Фиристодани шикоят ба маъмур</button>
     </div>
   </div>
-
   <div id="imagePreviewModal">
     <img id="previewImg" src="" alt="Preview" />
     <div class="modal-controls">
@@ -626,11 +608,9 @@
       appId: "1:370187453800:web:8a0ed60a0c139967dd82dd",
       measurementId: "G-47CVKDRKCB"
     };
-
     firebase.initializeApp(firebaseConfig);
     const auth = firebase.auth();
     const db = firebase.firestore();
-
     let currentUser = null;
     let currentUserProfile = null;
     let isAdminUser = false;
