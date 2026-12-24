@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Қоидаҳо ва шартҳо — Кошонаи Бахт</title>
+  <style>
+    :root { --primary: #7c1d3e; --primary-light: #a12953; --bg: #f8f4f5; --card: #ffffff; --text: #222222; --muted: #6b6b6b; --border: #e0d6d9; --accent-bg: #fdf2f5; }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.6; padding: 16px; }
+    .container { max-width: 720px; margin: 0 auto; background: var(--card); border-radius: 16px; padding: 24px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); border: 1px solid var(--border); }
+    .topbar { display: flex; justify-content: space-between; align-items: center; padding-bottom: 14px; border-bottom: 1px solid var(--border); margin-bottom: 18px; }
+    .brand { font-size: 18px; font-weight: 700; color: var(--primary); }
+    .back-btn { background: var(--primary); color: #fff; border: none; border-radius: 10px; padding: 8px 14px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    h1 { font-size: 21px; color: var(--primary); margin: 0 0 6px; }
+    .date { font-size: 12px; color: var(--muted); margin-bottom: 18px; }
+    .intro { background: var(--accent-bg); color: var(--primary); padding: 12px 14px; border-radius: 10px; font-size: 14px; margin-bottom: 18px; }
+    h2 { font-size: 16px; color: var(--primary); margin: 20px 0 8px; }
+    p { margin: 0 0 12px; font-size: 14px; }
+    ul, ol { margin: 0 0 14px 20px; font-size: 14px; }
+    li { margin-bottom: 6px; }
+    .note { background: #f9fafb; border: 1px solid var(--border); border-radius: 10px; padding: 12px; font-size: 13px; color: var(--muted); margin: 14px 0; }
+    @media (max-width: 480px) { .container { padding: 18px; } h1 { font-size: 18px; } }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="topbar">
+    <div class="brand">Кошонаи Бахт</div>
+    <button class="back-btn" onclick="goBack()">← Бозгашт</button>
+  </div>
+
+  <h1>Рад кардани масъулият (Қоидаҳо ва шартҳо)</h1>
+  <div class="date">Санаи навсозӣ: декабри соли 2026</div>
+
+  <div class="intro">
+    Барномаи «Кошонаи Бахт» як майдончаи иттилоотӣ барои шиносоии ҷиддӣ ва бунёди оила мебошад. Пеш аз истифодаи барнома, лутфан ин қоидаҳоро бодиққат хонед.
+  </div>
+
+  <h2>1. Умуми</h2>
+  <p>Маълумотҳое, ки дар профил ва анкетаи «Кошонаи Бахт» нашр шудаанд, танҳо бо мақсадҳои иттилоотӣ пешниҳод карда мешаванд.</p>
+  <p>Ин маълумот аз ҷониби шахси дигар — соҳиби анкета ё хешовандони ӯ барои чоп пешниҳод карда мешаванд. «Кошонаи Бахт» эътимоднокӣ ва саҳеҳ будани маълумотҳои пешниҳодшударо кафолат намедиҳад.</p>
+
+  <h2>2. Масъулияти истифодабаранда</h2>
+  <p>Истифодаи маълумотҳо аз ҷониби истифодабаранда (Хостгор) масъулияти ӯ буда, ӯҳдадории он ба зиммаи истифодабаранда ва соҳиби анкета гузошта мешавад.</p>
+  <p>Дар ҳеҷ ваҷҳ мо барои талафоти пулӣ ё ҳисороти молӣ, ки ҳангоми шиносоӣ бо соҳиби анкета ба шумо расидааст, инчунин дигар зарарҳои иттилоотӣ, вайрон шудани маълумотҳои ба шахсияти шумо дахлдошта, ифшои сири шахсӣ, расм, наворҳо ё ҳуҷҷатҳои шахсӣ ва молии шумо, масъулият нахоҳем дошт.</p>
+
+  <h2>3. Харҷҳо ва интихоб</h2>
+  <p>Харҷҳои пулию молие, ки ҳангоми шиносоӣ сарф намудед, вале ба мақсади ниҳоӣ нарасидед — ин зарари шахсии шумо буда, ба «Кошонаи Бахт» дахл надорад.</p>
+  <p>Ҳангоми истифода аз маълумотҳои анкета, шиносоӣ бо соҳиби анкета ё шиносоӣ бо Хостгор ва ташкили оила, муайян намудани номувофиқии номзад ба маълумотҳое, ки дар анкета дарҷ шудааст (маълумоти шахсӣ, макони зист, моликият, ҳолати оилавӣ, одатҳо ва ғайра) — ин интихоби шумо буда, барои он худи шумо масъул мебошед.</p>
+
+  <h2>4. Маҳдудияти масъулият</h2>
+  <p>Дар ҳеҷ ваҷҳ мо барои талафот ё ҳисороти ба шумо ҳангоми истифодабарии маълумотҳои нашршуда дар «Кошонаи Бахт» расида, масъулият надорем.</p>
+  <p>Бо ин матн мо РАД КАРДАНИ МАСЪУЛИЯТИ худро эълон менамоем ва ҳамагуна зиёну зарар, фоида ва дигар талафотҳоро масъул намешавем.</p>
+
+  <h2>5. Синну сол</h2>
+  <p>Барнома барои шахсони 18-сола ва калонтар пешбинӣ шудааст.</p>
+
+  <h2>6. Розигӣ ва тарк кардан</h2>
+  <p>Пас аз нашри ин ҳуҷҷат, дар сурати розӣ набудан бо матни он, шумо метавонед аз обуна дар «Кошонаи Бахт» даст кашед (аккаунти худро нест кунед).</p>
+  <p>Тарк накардан аз обуна ё аъзогии ин маҳфил, тасдиқи розигии шумо ба матн ва талаботи ҳуҷҷати мазкур ҳисобида мешавад.</p>
+
+  <div class="note">
+    Агар шумо ягон савол дошта бошед, метавонед ба маъмурияти «Кошонаи Бахт» нависед: <a href="mailto:nikohtjk@gmail.com">nikohtjk@gmail.com</a>
+  </div>
+</div>
+
+<script>
+  function goBack() {
+    if (window.history.length > 1) window.history.back();
+    else window.location.href = 'index.html';
+  }
+</script>
+</body>
+</html>
