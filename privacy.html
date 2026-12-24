@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сиёсати махфият — Кошонаи Бахт</title>
+    <style>
+        :root {
+            --primary: #1e6b52;
+            --primary-light: #e8f3ef;
+            --text-dark: #1f2937;
+            --text-muted: #6b7280;
+            --bg: #f9fafb;
+            --card-bg: #ffffff;
+            --border: #e5e7eb;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text-dark);
+            line-height: 1.6;
+            padding: 16px;
+        }
+
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 20px;
+        }
+
+        .brand {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .lang-switch {
+            display: flex;
+            background: var(--bg);
+            border-radius: 8px;
+            padding: 4px;
+            border: 1px solid var(--border);
+        }
+
+        .lang-btn {
+            border: none;
+            background: transparent;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .lang-btn.active {
+            background: var(--primary);
+            color: #ffffff;
+        }
+
+        h1 {
+            font-size: 22px;
+            margin-bottom: 6px;
+            color: var(--text-dark);
+        }
+
+        .date {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        .intro {
+            background: var(--primary-light);
+            color: var(--primary);
+            padding: 14px 16px;
+            border-radius: 10px;
+            font-size: 15px;
+            margin-bottom: 24px;
+            font-weight: 500;
+        }
+
+        h2 {
+            font-size: 17px;
+            color: var(--primary);
+            margin-top: 22px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+
+        ul, ol {
+            margin-left: 20px;
+            margin-bottom: 16px;
+            font-size: 15px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .highlight-box {
+            border-left: 4px solid var(--primary);
+            padding: 10px 14px;
+            background: #f3f4f6;
+            border-radius: 0 8px 8px 0;
+            margin: 16px 0;
+            font-size: 14px;
+        }
+
+        .note-text {
+            font-size: 14px;
+            color: var(--text-muted);
+            background: #f9fafb;
+            padding: 10px 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .contact-link {
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .contact-link:hover {
+            text-decoration: underline;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 18px;
+            }
+            h1 {
+                font-size: 19px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <div class="brand">Кошонаи Бахт</div>
+        <div class="lang-switch">
+            <button class="lang-btn active" id="btn-tg" onclick="setLang('tg')">Тоҷикӣ</button>
+            <button class="lang-btn" id="btn-ru" onclick="setLang('ru')">Русский</button>
+        </div>
+    </div>
+
+    <!-- ТАДЖИКСКАЯ ВЕРСИЯ -->
+    <div id="content-tg">
+        <h1>Сиёсати махфият (Қоидаҳои ҳифзи маълумот)</h1>
+        <div class="date">Санаи навсозӣ: 24 декабри соли 2026</div>
+
+        <div class="intro">
+            Барномаи «Кошонаи Бахт» барои шиносоии ҷиддӣ ва бунёди оила сохта шудааст. Мо эҳтироми шуморо қадр мекунем ва барои амнияти маълумоти шахсии шумо ғамхорӣ менамоем.
+        </div>
+
+        <h2>1. Мо кадом маълумотро нигоҳ медорем?</h2>
+        <p>Мо танҳо он маълумотеро нигоҳ медорем, ки шумо ҳангоми бақайдгирӣ ва пур кардани анкета бо хоҳиши худ ворид мекунед:</p>
+        <ul>
+            <li>Почтаи электронӣ (Email) барои ворид шудан ба ҳисоб;</li>
+            <li>Маълумоти анкета (ном, синну сол, шаҳр ва маълумот дар бораи худ);</li>
+            <li>Рақами телефон ё суроғаи шабакаҳои иҷтимоӣ (барои тамос);</li>
+            <li>Паёмҳое, ки шумо дар чати барнома менависед.</li>
+        </ul>
+
+        <h2>2. Ин маълумот барои чӣ лозим аст?</h2>
+        <p>Маълумоти шумо танҳо барои кори дурусти барнома истифода мешавад:</p>
+        <ul>
+            <li>Барои сохтан ва нишон додани анкетаи шумо ба номзадҳои мувофиқ;</li>
+            <li>Барои муошират дар чат ва гирифтани огоҳиномаҳо дар бораи паёмҳои нав;</li>
+            <li>Барои кӯмак расонидан ба шумо аз ҷониби маъмурияти барнома.</li>
+        </ul>
+
+        <h2>3. Кӣ маълумоти шуморо мебинад?</h2>
+        <ul>
+            <li><strong>Анкетаи шуморо</strong> (бе рақами телефон) корбарони дигари барнома мебинанд, то бо шумо шинос шаванд.</li>
+            <li><strong>Контактҳои шахсии шумо</strong> (рақами телефон, WhatsApp, Facebook) барои корбарони дигар <strong>пинҳон мебошанд</strong> — онҳоро танҳо маъмури барнома мебинад ва бидуни иҷозати шумо ба касе намедиҳад.</li>
+        </ul>
+
+        <div class="highlight-box">
+            <strong>Мо маълумоти шуморо намефурӯшем ва ба шахсони сеюм намедиҳем.</strong> Тамоми маълумот дар серверҳои бехатари Google Firebase ҳифз мешавад.
+        </div>
+
+        <h2>4. Чӣ тавр ҳисоб (аккаунт) ва анкетаро нест кардан мумкин аст?</h2>
+        <p>Шумо ҳамеша метавонед аккаунт, профил ва анкетаи худро пурра ва бебозгашт нест кунед:</p>
+        <ol>
+            <li>Дар дохили барнома ба бахши <strong>Меню</strong> ворид шавед ва тугмаи <strong>«Нест кардани аккаунт»</strong>-ро пахш кунед.</li>
+            <li>Ё ба почтаи электронии мо нависед — мо профил ва анкетаи шуморо дар давоми 24 соат пурра нест мекунем.</li>
+        </ol>
+        <p class="note-text">Эзоҳ: Паёмҳое, ки қаблан дар чатҳои дуҷониба навишта шудаанд, барои таъмини бехатарӣ ва ҳалли баҳсҳои эҳтимолӣ дар система нигоҳ дошта мешаванд.</p>
+
+        <h2>5. Тамос бо мо</h2>
+        <p>Агар шумо ягон савол дошта бошед, метавонед ба маъмурияти «Кошонаи Бахт» муроҷиат кунед:</p>
+        <p>Email: <a href="mailto:nikohtjk@gmail.com" class="contact-link">nikohtjk@gmail.com</a></p>
+    </div>
+
+    <!-- РУССКАЯ ВЕРСИЯ -->
+    <div id="content-ru" class="hidden">
+        <h1>Политика конфиденциальности</h1>
+        <div class="date">Дата обновления: 24 декабря 2026 г.</div>
+
+        <div class="intro">
+            Приложение «Кошонаи Бахт» предназначено для серьёзных знакомств и создания семьи. Мы уважаем вашу конфиденциальность и заботимся о защите ваших данных.
+        </div>
+
+        <h2>1. Какие данные мы храним</h2>
+        <p>Мы храним только те данные, которые вы добровольно предоставляете при регистрации и заполнении анкеты:</p>
+        <ul>
+            <li>Адрес электронной почты (Email) для входа в аккаунт и восстановления доступа;</li>
+            <li>Данные анкеты (имя, возраст, город, информация о себе и пожелания);</li>
+            <li>Контактные данные (номер телефона, мессенджеры) для связи;</li>
+            <li>Сообщения, отправленные вами во внутреннем чате приложения.</li>
+        </ul>
+
+        <h2>2. Зачем используются эти данные</h2>
+        <p>Ваши данные используются исключительно для обеспечения работы сервиса:</p>
+        <ul>
+            <li>Публикации вашей анкеты для поиска подходящих кандидатов;</li>
+            <li>Обмена сообщениями в чате и отправки уведомлений о новых сообщениях;</li>
+            <li>Обеспечения безопасности и модерации анкет.</li>
+        </ul>
+
+        <h2>3. Защита данных и доступ третьих лиц</h2>
+        <ul>
+            <li>Публичная часть анкеты доступна другим пользователям приложения для знакомства.</li>
+            <li>Ваши личные контакты (телефон, соцсети) скрыты от других пользователей и доступны только администратору приложения.</li>
+        </ul>
+
+        <div class="highlight-box">
+            <strong>Мы не продаём, не обмениваем и не передаём ваши персональные данные третьим лицам.</strong> Данные надёжно хранятся с использованием защищённой инфраструктуры Google Firebase.
+        </div>
+
+        <h2>4. Удаление аккаунта и анкеты</h2>
+        <p>Вы можете в любой момент полностью удалить свой аккаунт, профиль и анкету:</p>
+        <ol>
+            <li>Откройте <strong>Меню</strong> в приложении и выберите пункт <strong>«Нест кардани аккаунт»</strong> («Удалить аккаунт»).</li>
+            <li>Либо отправьте запрос на наш email — ваш профиль и анкета будут безвозвратно удалены в течение 24 часов.</li>
+        </ol>
+        <p class="note-text">Примечание: История сообщений в диалогах с другими пользователями сохраняется в системе в целях безопасности и предотвращения нарушений.</p>
+
+        <h2>5. Контактная информация</h2>
+        <p>По любым вопросам, связанным с работой приложения и защитой данных, вы можете связаться с администрацией «Кошонаи Бахт»:</p>
+        <p>Email: <a href="mailto:nikohtjk@gmail.com" class="contact-link">nikohtjk@gmail.com</a></p>
+    </div>
+</div>
+
+<script>
+    function setLang(lang) {
+        const tgContent = document.getElementById('content-tg');
+        const ruContent = document.getElementById('content-ru');
+        const btnTg = document.getElementById('btn-tg');
+        const btnRu = document.getElementById('btn-ru');
+
+        if (lang === 'tg') {
+            tgContent.classList.remove('hidden');
+            ruContent.classList.add('hidden');
+            btnTg.classList.add('active');
+            btnRu.classList.remove('active');
+            document.documentElement.lang = 'tg';
+        } else {
+            ruContent.classList.remove('hidden');
+            tgContent.classList.add('hidden');
+            btnRu.classList.add('active');
+            btnTg.classList.remove('active');
+            document.documentElement.lang = 'ru';
+        }
+    }
+</script>
+
+</body>
+</html>
